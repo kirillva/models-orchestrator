@@ -934,7 +934,12 @@ def _update_trellis_from_line(job, line):
         with _job_lock:
             n = job.get("stage_no")
             percent = float(job.get("percent") or 0.0)
-            if n in (4, 6):
+            if n is None:
+                # The engine runs a warm-up flow before the [4/7] header.
+                if job.get("stage") in (None, "starting"):
+                    job["stage"] = "preparing"
+                percent = max(percent, min(7.0, 1.0 + 6.0 * step / max(1, total)))
+            elif n in (4, 6):
                 base = _STAGE_PCT[str(n)]
                 span = _STAGE_SPAN[str(n)]
                 flows_total = max(1, int(job.get("flows_total") or 1))
