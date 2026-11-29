@@ -1,0 +1,16 @@
+[Unit]
+Description=Gufo Orchestrator (model switcher proxy)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/kirill/gufo-orchestrator
+ExecStart=/home/kirill/gufo-orchestrator/.venv/bin/python /home/kirill/gufo-orchestrator/main.py
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+Environment="PYTHONUNBUFFERED=1"
+
+[Install]
+WantedBy=default.target
